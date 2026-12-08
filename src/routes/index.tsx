@@ -18,6 +18,8 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />,
+    // Пока при первом заходе грузится код ленивой страницы — пустой экран без предупреждений в консоли
+    hydrateFallbackElement: <div className="min-h-screen" />,
     children: [
       { index: true, element: <Home /> },
       // pinHeader — шапка не прячется: под ней липкое подменю разделов
