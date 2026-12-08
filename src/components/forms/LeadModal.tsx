@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import { EASE_OUT } from '@/lib/motion'
 import { useScrollLock } from '@/hooks/useScrollLock'
-import LeadForm from './LeadForm'
 import { LeadModalContext, type LeadRequest } from './leadModalContext'
+
+// Форма (react-hook-form + zod) нужна только когда окно открыли
+const LeadForm = lazy(() => import('./LeadForm'))
 
 const DEFAULT: LeadRequest = { title: 'Заказать звонок', text: 'Оставьте номер — менеджер перезвонит и ответит на все вопросы.' }
 
@@ -47,7 +49,9 @@ export default function LeadModalProvider({ children }: { children: ReactNode })
                 <h2 className="mt-6 text-[28px] md:text-[34px]">{req.title}</h2>
                 {req.subject && <p className="mt-2 text-[13px] text-blue">{req.subject}</p>}
                 {req.text && <p className="mt-4 text-[13px] leading-relaxed text-muted">{req.text}</p>}
-                <LeadForm subject={req.subject ?? req.title} className="mt-8" withComment />
+                <Suspense fallback={<div className="mt-8 h-[300px]" />}>
+                  <LeadForm subject={req.subject ?? req.title} className="mt-8" withComment />
+                </Suspense>
               </motion.div>
             </motion.div>
           )}

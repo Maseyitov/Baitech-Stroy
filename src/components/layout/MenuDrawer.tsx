@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { COMPANY, NAV_LINKS, SOCIALS } from '@/constants'
+import { COMPANY, NAV_LINKS, NAV_SECONDARY, SOCIALS } from '@/constants'
+import { cn } from '@/lib/cn'
 import Logo from '@/components/ui/Logo'
 import { useScrollLock } from '@/hooks/useScrollLock'
 
@@ -22,6 +23,8 @@ const ITEM = {
 
 export default function MenuDrawer({ open, onClose }: Props) {
   useScrollLock(open)
+  const { pathname } = useLocation()
+  const isActive = (to: string) => pathname === to || pathname.startsWith(to + '/')
 
   useEffect(() => {
     if (!open) return
@@ -72,7 +75,11 @@ export default function MenuDrawer({ open, onClose }: Props) {
                       <Link
                         to={l.to}
                         onClick={onClose}
-                        className="inline-block font-display text-4xl font-light uppercase transition-all duration-300 hover:translate-x-3 hover:text-green md:text-6xl"
+                        aria-current={isActive(l.to) ? 'page' : undefined}
+                        className={cn(
+                          'inline-block font-display text-[clamp(30px,4.4vw,64px)] font-light uppercase leading-[1.1] transition-all duration-300 hover:translate-x-3 hover:text-green',
+                          isActive(l.to) && 'text-green',
+                        )}
                       >
                         {l.label}
                       </Link>
@@ -86,6 +93,19 @@ export default function MenuDrawer({ open, onClose }: Props) {
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.6, duration: 0.8 } }}
                 className="flex flex-col gap-5 text-white/80"
               >
+                <nav aria-label="Ещё" className="mb-6 grid grid-cols-2 gap-x-8 gap-y-3 text-[15px]">
+                  {NAV_SECONDARY.map((l) => (
+                    <Link
+                      key={l.to}
+                      to={l.to}
+                      onClick={onClose}
+                      aria-current={isActive(l.to) ? 'page' : undefined}
+                      className={cn('transition-colors hover:text-green', isActive(l.to) ? 'text-green' : 'text-white')}
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </nav>
                 <a href={`mailto:${COMPANY.email}`} className="hover:text-green">{COMPANY.email}</a>
                 <a href={COMPANY.phoneHref} className="font-display text-3xl text-white hover:text-green">{COMPANY.phone}</a>
                 <p>{COMPANY.address}</p>

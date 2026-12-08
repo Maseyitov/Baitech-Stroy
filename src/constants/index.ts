@@ -13,24 +13,42 @@ export const COMPANY = {
 /** Страница подбора недвижимости (кнопки «Выбрать объект») */
 export const CATALOG_PATH = '/podbor'
 
+/** Главные разделы — крупно в меню */
 export const NAV_LINKS = [
-  { to: '/metod', label: 'Метод BAITECH' },
-  { to: '/about', label: 'О компании' },
+  { to: CATALOG_PATH, label: 'Выбор недвижимости' },
   { to: '/projects', label: 'Проекты' },
+  { to: '/collection', label: 'Коллекция' },
+  { to: '/commercial', label: 'Коммерция' },
+  { to: '/metod', label: 'Метод BAITECH' },
+  { to: '/seismo', label: 'Сейсмостойкость' },
+]
+
+/** Второстепенные — мелко, отдельной колонкой */
+export const NAV_SECONDARY = [
+  { to: '/about', label: 'О компании' },
+  { to: '/realizatsiya', label: 'Реализация' },
   { to: '/services', label: 'Услуги' },
+  { to: '/service', label: 'Сервис для жителей' },
+  { to: '/news', label: 'Новости' },
+  { to: '/careers', label: 'Карьера' },
+  { to: '/brokers', label: 'Брокерам' },
   { to: '/contacts', label: 'Контакты' },
 ]
 
 export const FOOTER_LEFT = [
-  { to: '/metod', label: 'Метод BAITECH' },
-  { to: '/about', label: 'О компании' },
   { to: '/projects', label: 'Проекты' },
-  { to: '/services', label: 'Услуги' },
+  { to: '/collection', label: 'Коллекция' },
+  { to: '/commercial', label: 'Коммерция' },
+  { to: '/metod', label: 'Метод BAITECH' },
+  { to: '/seismo', label: 'Сейсмостойкость' },
 ]
 
 export const FOOTER_RIGHT = [
-  { to: '/careers', label: 'Вакансии' },
+  { to: '/about', label: 'О компании' },
+  { to: '/service', label: 'Сервис' },
   { to: '/news', label: 'Новости' },
+  { to: '/careers', label: 'Вакансии' },
+  { to: '/brokers', label: 'Брокерам' },
   { to: '/contacts', label: 'Контакты' },
 ]
 

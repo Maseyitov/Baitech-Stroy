@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /podbor/favorite
+Disallow: /podbor/compare
+
+Sitemap: https://baitech.kg/sitemap.xml

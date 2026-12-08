@@ -1,3 +1,4 @@
+import { PHOTOS } from '@/assets/photos'
 import ArrowLink from '@/components/ui/ArrowLink'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
 import CompareSlider from '@/components/common/CompareSlider'
@@ -31,7 +32,7 @@ export default function PromiseSection() {
         </Reveal>
         <Reveal variant="image" delay={0.1}>
         <figure>
-          <ImagePlaceholder tone="green" alt="Ресепшн дома" className="aspect-[1.3] w-full rounded-bl-[6rem]" />
+          <ImagePlaceholder src={PHOTOS.lobby} tone="green" alt="Ресепшн дома" className="aspect-[1.3] w-full rounded-bl-[6rem]" />
           <figcaption className="mt-3 text-right text-xs text-muted">
             Ресепшн дома «<span className="text-blue">Название 3</span>»
           </figcaption>

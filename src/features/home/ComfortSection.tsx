@@ -1,3 +1,4 @@
+import { PHOTOS } from '@/assets/photos'
 import CircleSection from '@/components/ui/CircleSection'
 import ArrowLink from '@/components/ui/ArrowLink'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
@@ -22,7 +23,7 @@ export default function ComfortSection() {
             комфорта
           </h2>
         }
-        image={<ImagePlaceholder tone="green" alt="Камин в лобби" className="aspect-[1.15] w-full rounded-tl-[3rem]" />}
+        image={<ImagePlaceholder src={PHOTOS.lounge_fire} tone="green" alt="Камин в лобби" className="aspect-[1.15] w-full rounded-tl-[3rem]" />}
       >
         <p className="text-[13px] leading-relaxed">
           Служба комфорта обеспечивает высокий уровень сервиса, единые стандарты которого действуют
@@ -52,7 +53,7 @@ export default function ComfortSection() {
         </Reveal>
         <Reveal variant="image" delay={0.1}>
         <figure>
-          <ImagePlaceholder tone="blue" alt="Двор дома" className="aspect-[1.55] w-full rounded-bl-[6rem]" />
+          <ImagePlaceholder src={PHOTOS.yard_1} tone="blue" alt="Двор дома" className="aspect-[1.55] w-full rounded-bl-[6rem]" />
           <figcaption className="mt-3 text-right text-xs text-muted">
             Двор дома «<span className="text-blue">Название 2</span>»
           </figcaption>

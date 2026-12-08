@@ -1,58 +1,61 @@
 import type { Slide } from "@/components/common/ImageSlider";
 import type { CompareProject } from "@/components/common/CompareSlider";
 import type { AccordionItem } from "@/components/common/Accordion";
+import { PHOTOS as P } from "@/assets/photos";
 
 // Когда будут фото: добавь в slide поле image: '/images/имя.jpg' (файлы кладутся в public/images)
 
 export const INTRO_SLIDES: Slide[] = [
-  { caption: "Холл жилого комплекса «Название 1»", tone: "blue" },
-  { caption: "Двор жилого комплекса «Название 2»", tone: "green" },
-  { caption: "Интерьер квартиры в доме «Название 3»", tone: "dusk" },
-  { caption: "Фасад бизнес-центра «Название 4»", tone: "navy" },
+  { caption: "Холл жилого комплекса «Ала-Тоо Резиденс»", tone: "blue", image: P.lobby },
+  { caption: "Двор клубного дома «Арча Хаус»", tone: "green", image: P.yard_1 },
+  { caption: "Интерьер квартиры в «Ордо Тауэр»", tone: "dusk", image: P.living },
+  { caption: "Фасад бизнес-центра «BAITECH Плаза»", tone: "navy", image: P.facade_glass },
 ];
 
 // Замени этим блок COMPARE_PROJECTS в src/data/home.ts (импорт CompareProject там уже есть)
 
 /**
- * ВРЕМЕННЫЕ фото с picsum.photos: одна и та же картинка,
- * рендер — чёрно-белый, фото — цветное. Так сразу видно, как работает линия.
- * Когда появятся свои фото, пиши так:
+ * ВРЕМЕННО: рендер и фото — один и тот же снимок, рендер показывается чёрно-белым (grayRender),
+ * чтобы было видно, как работает линия. Когда появятся свои рендеры, пиши так:
  *   { label: 'Фасад', render: '/images/p1-fasad-render.jpg', photo: '/images/p1-fasad-photo.jpg' }
- * (файлы кладутся в public/images). Без render/photo покажется заглушка.
  */
-const demo = (key: string, labels: string[]) =>
-  labels.map((label, i) => {
-    const url = `https://picsum.photos/seed/${key}-${i}/1600/900`;
-    return { label, render: `${url}?grayscale`, photo: url };
-  });
+const demo = (shots: [string, string][]) => shots.map(([label, src]) => ({ label, render: src, photo: src, grayRender: true }));
 
 export const COMPARE_PROJECTS: CompareProject[] = [
   {
-    name: "Название 1",
-    shots: demo("p1", [
-      "Фасад",
-      "Двор",
-      "Двор",
-      "Лобби",
-      "Бассейн",
-      "Спа",
-      "Игровая",
+    name: "Ала-Тоо Резиденс",
+    shots: demo([
+      ["Фасад", P.facade_modern],
+      ["Двор", P.yard_1],
+      ["Лобби", P.lobby],
+      ["Терраса", P.rooftop_1],
+      ["Спорт", P.gym_1],
     ]),
   },
   {
-    name: "Название 2",
-    shots: demo("p2", ["Фасад", "Двор", "Лобби", "Паркинг"]),
+    name: "Арча Хаус",
+    shots: demo([
+      ["Фасад", P.facade_gold],
+      ["Двор", P.yard_2],
+      ["Холл", P.hall],
+      ["Паркинг", P.parking_1],
+    ]),
   },
   {
-    name: "Название 3",
-    shots: demo("p3", ["Фасад", "Лобби", "Двор", "Терраса", "Спа"]),
+    name: "Ордо Тауэр",
+    shots: demo([
+      ["Фасад", P.facade_glass],
+      ["Лаунж", P.lounge],
+      ["Игровая", P.playground_1],
+    ]),
   },
-  { name: "Название 4", shots: demo("p4", ["Фасад", "Двор", "Лобби"]) },
   {
-    name: "Название 5",
-    shots: demo("p5", ["Фасад", "Двор", "Лобби", "Игровая"]),
+    name: "Чолпон-Ата Вилладж",
+    shots: demo([
+      ["Берег", P.issyk_kul_1],
+      ["Виллы", P.issyk_kul_2],
+    ]),
   },
-  { name: "Название 6", shots: demo("p6", ["Фасад", "Двор"]) },
 ];
 
 export const CARE_ITEMS: AccordionItem[] = [
@@ -79,9 +82,9 @@ export const CARE_ITEMS: AccordionItem[] = [
 ];
 
 export const TRUST_SLIDES: Slide[] = [
-  { caption: "Детская площадка квартала «Название 1»", tone: "green" },
-  { caption: "Двор дома «Название 2»", tone: "blue" },
-  { caption: "Двор дома «Название 3»", tone: "dusk" },
-  { caption: "Входная группа дома «Название 4»", tone: "navy" },
-  { caption: "Входная группа дома «Название 5»", tone: "blue" },
+  { caption: "Детская площадка «Чуй Парк»", tone: "green", image: P.playground_2 },
+  { caption: "Двор «Ала-Тоо Резиденс»", tone: "blue", image: P.yard_3 },
+  { caption: "Двор «Арча Хаус»", tone: "dusk", image: P.yard_2 },
+  { caption: "Входная группа «Ордо Тауэр»", tone: "navy", image: P.facade_night },
+  { caption: "Лобби «Арча Хаус»", tone: "blue", image: P.hall },
 ];

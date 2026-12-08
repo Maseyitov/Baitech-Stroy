@@ -1,3 +1,4 @@
+import { PHOTOS } from '@/assets/photos'
 import Accordion from '@/components/common/Accordion'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
 import Reveal from '@/components/motion/Reveal'
@@ -27,7 +28,7 @@ export default function CareSection() {
 
       <div className="mt-14 grid items-start gap-10 md:mt-20 md:grid-cols-2">
         <Reveal variant="image">
-          <ImagePlaceholder tone="dusk" alt="Клиент с телефоном" className="aspect-[1.33] w-full" />
+          <ImagePlaceholder src={PHOTOS.living} tone="dusk" alt="Гостиная в квартире BAITECH" className="aspect-[1.33] w-full" />
         </Reveal>
         <Reveal delay={0.15} className="md:pl-[8vw]">
           <Accordion items={CARE_ITEMS} />

@@ -21,6 +21,8 @@ export type CompareShot = {
   render?: string;
   /** Живая фотография — верхний слой, видно справа от линии («Реальность») */
   photo?: string;
+  /** Показать рендер чёрно-белым — пока вместо рендера стоит то же фото */
+  grayRender?: boolean;
 };
 export type CompareProject = { name: string; shots: CompareShot[] };
 
@@ -48,17 +50,19 @@ function Picture({
   src,
   tone,
   alt,
+  gray,
 }: {
   src?: string;
   tone: Tone;
   alt: string;
+  gray?: boolean;
 }) {
   return src ? (
     <img
       src={src}
       alt={alt}
       draggable={false}
-      className="h-full w-full select-none object-cover"
+      className={cn("h-full w-full select-none object-cover", gray && "grayscale")}
     />
   ) : (
     <ImagePlaceholder tone={tone} alt={alt} className="h-full w-full" />
@@ -71,11 +75,13 @@ function Layer({
   src,
   tone,
   alt,
+  gray,
 }: {
   id: string;
   src?: string;
   tone: Tone;
   alt: string;
+  gray?: boolean;
 }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-navy">
@@ -88,7 +94,7 @@ function Layer({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9, ease: EASE_OUT }}
         >
-          <Picture src={src} tone={tone} alt={alt} />
+          <Picture src={src} tone={tone} alt={alt} gray={gray} />
         </motion.div>
       </AnimatePresence>
     </div>
@@ -266,6 +272,7 @@ export default function CompareSlider({ projects }: Props) {
           <Layer
             id={`r-${frameId}`}
             src={shot.render}
+            gray={shot.grayRender}
             tone={leftTone}
             alt={`Рендер: ${shot.label}`}
           />
