@@ -128,3 +128,32 @@ p {
 .prose-text li::marker {
   color: var(--color-green);
 }
+
+/* Метка проекта на карте */
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-navy);
+  font: 500 12px/1 var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgb(14 46 91 / 0.2);
+  cursor: pointer;
+  transition: transform 0.25s, background-color 0.25s, color 0.25s;
+}
+.map-pin span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pin, var(--color-green));
+}
+.map-pin:hover {
+  background: var(--color-navy);
+  color: #fff;
+  transform: translate(-50%, -100%) scale(1.06);
+}

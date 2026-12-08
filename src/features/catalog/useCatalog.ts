@@ -1,12 +1,19 @@
 import { useDeferredValue, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import type { Currency, FilterState, Kind, SortKey, ViewMode } from './types'
 import { PROPERTIES } from './data'
-import { PAGE_SIZE } from './options'
+import { PAGE_SIZE, PROJECT_BY_ID } from './options'
 import { applyFilters, countActive, createFilters, getBounds, sortItems } from './filters'
 
 /** Вся логика страницы подбора: состояние фильтров, сортировка, вид, «показать ещё». */
 export function useCatalog() {
-  const [filters, setFilters] = useState<FilterState>(() => createFilters())
+  const [params] = useSearchParams()
+  // ?project=slug — пришли со страницы проекта: сразу показываем его квартиры
+  const [filters, setFilters] = useState<FilterState>(() => {
+    const f = createFilters()
+    const project = params.get('project')
+    return project && PROJECT_BY_ID[project] ? { ...f, projects: [project] } : f
+  })
   const [sort, setSort] = useState<SortKey>('price-desc')
   const [view, setView] = useState<ViewMode>('grid')
   const [currency, setCurrency] = useState<Currency>('KGS')

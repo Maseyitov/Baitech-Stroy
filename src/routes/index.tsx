@@ -5,6 +5,7 @@ import Home from '@/pages/Home/Home'
 import About from '@/pages/About/About'
 import Services from '@/pages/Services/Services'
 import Projects from '@/pages/Projects/Projects'
+import Project from '@/pages/Project/Project'
 import Contact from '@/pages/Contact/Contact'
 import Catalog from '@/pages/Catalog/Catalog'
 import Method from '@/pages/Method/Method'
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
       { path: 'about', element: <About /> },
       { path: 'services', element: <Services /> },
       { path: 'projects', element: <Projects /> },
+      { path: 'projects/:slug', element: <Project />, handle: { pinHeader: true } },
       { path: 'contact', element: <Contact /> },
       // handle.hideFooter — Layout не рисует футер (страница с фильтрами, как приложение)
       { path: CATALOG_PATH.slice(1), element: <Catalog />, handle: { hideFooter: true } },

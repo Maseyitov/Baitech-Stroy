@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronDown, MessageCircle, Phone, PhoneCall, Send, type LucideIcon } from 'lucide-react'
 import { COMPANY } from '@/constants'
+import { useLeadModal } from '@/components/forms/leadModalContext'
 
-type Channel = { label: string; href: string; Icon: LucideIcon; external?: boolean }
+type Channel = { label: string; href?: string; Icon: LucideIcon; external?: boolean }
 
 const CHANNELS: Channel[] = [
   { label: 'Telegram', href: COMPANY.telegram, Icon: Send, external: true },
   { label: 'WhatsApp', href: COMPANY.whatsapp, Icon: MessageCircle, external: true },
   { label: 'Позвонить', href: COMPANY.phoneHref, Icon: Phone },
-  { label: 'Заказать звонок', href: '/contact#form', Icon: PhoneCall },
+  { label: 'Заказать звонок', Icon: PhoneCall },
 ]
 
 /**
@@ -20,6 +21,7 @@ export default function ContactDock() {
   const [open, setOpen] = useState(false)
   const [tick, setTick] = useState(0)
   const reduced = useReducedMotion()
+  const openLead = useLeadModal()
 
   // Смена иконки раз в 2,5 секунды, пока столбик закрыт
   useEffect(() => {
@@ -58,10 +60,16 @@ export default function ContactDock() {
                 }}
               >
                 <a
-                  href={href}
+                  href={href ?? '#'}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noreferrer' : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    setOpen(false)
+                    if (!href) {
+                      e.preventDefault()
+                      openLead()
+                    }
+                  }}
                   aria-label={label}
                   title={label}
                   className="group relative grid h-[52px] w-[52px] place-items-center rounded-full bg-navy text-white shadow-lg transition-colors hover:bg-green"

@@ -4,6 +4,7 @@ import { EASE_OUT } from "@/lib/motion";
 import PageScope from "@/components/motion/PageScope";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { useRouteHandle } from "@/hooks/useRouteHandle";
+import LeadModalProvider from "@/components/forms/LeadModal";
 import ContactDock from "./ContactDock";
 import CookieBanner from "./CookieBanner";
 import Header from "./Header";
@@ -16,6 +17,7 @@ export default function Layout() {
 
   return (
     <SmoothScroll>
+      <LeadModalProvider>
       <Header />
       {/* Плавный переход между страницами */}
       <motion.main
@@ -33,6 +35,7 @@ export default function Layout() {
       <ContactDock />
       <CookieBanner />
       <ScrollRestoration />
+      </LeadModalProvider>
     </SmoothScroll>
   );
 }
