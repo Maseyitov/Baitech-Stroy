@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Палитра: тёмно-синий, синий, зелёный */
-  --color-navy: #0b1f3a;
-  --color-navy-deep: #08172b;
-  --color-navy-light: #14325c;
-  --color-blue: #1d5fd8;
-  --color-green: #19a974;
-  --color-line: rgb(11 31 58 / 0.18);
-  --color-muted: #6b7a90;
-  --color-surface: #eef1f5;
+  /* Палитра BAITECH (как на baitech.kg): фирменный тёмно-синий, зелёный, синий */
+  --color-navy: #0e2e5b;
+  --color-navy-deep: #0a2246;
+  --color-navy-light: #1b4380;
+  --color-blue: #1e4ed8;
+  --color-green: #00a651;
+  --color-green-light: #02c064;
+  --color-line: rgb(14 46 91 / 0.16);
+  --color-muted: #66707d;
+  --color-surface: #f5f7fa;
 
   /* Шрифты (оба поддерживают кириллицу) */
   --font-sans: "Fira Sans", system-ui, sans-serif;
@@ -107,4 +108,23 @@ p {
 }
 .dual-range input[type="range"]:focus-visible {
   outline: none;
+}
+
+/* Текст в блоках «картинка + текст»: абзацы и списки с отступами */
+.prose-text {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.prose-text > * + * {
+  margin-top: 1em;
+}
+.prose-text ul {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.prose-text li + li {
+  margin-top: 0.55em;
+}
+.prose-text li::marker {
+  color: var(--color-green);
 }

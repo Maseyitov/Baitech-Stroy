@@ -6,6 +6,7 @@ import { CATALOG_PATH, COMPANY } from '@/constants'
 import { cn } from '@/lib/cn'
 import { EASE_OUT } from '@/lib/motion'
 import Logo from '@/components/ui/Logo'
+import { useRouteHandle } from '@/hooks/useRouteHandle'
 import MenuDrawer from './MenuDrawer'
 
 export default function Header() {
@@ -13,11 +14,12 @@ export default function Header() {
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
+  const { pinHeader } = useRouteHandle()
 
   // Шапка прячется при прокрутке вниз и возвращается при прокрутке вверх
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
-    setHidden(y > prev && y > 240)
+    setHidden(!pinHeader && y > prev && y > 240)
     setScrolled(y > 10)
   })
 
@@ -29,7 +31,7 @@ export default function Header() {
         transition={{ duration: 0.5, ease: EASE_OUT }}
         className={cn(
           'fixed inset-x-0 top-0 z-40 h-[60px] border-b border-line bg-white/95 backdrop-blur transition-shadow duration-500',
-          scrolled && 'shadow-[0_8px_30px_rgba(11,31,58,0.08)]',
+          scrolled && 'shadow-[0_8px_30px_rgba(14,46,91,0.08)]',
         )}
       >
         <div className="relative flex h-full items-center justify-between px-[3vw]">

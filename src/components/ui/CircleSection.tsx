@@ -94,7 +94,7 @@ export default function CircleSection({
   // До первого кадра: круг пустой (или полный, если включено «уменьшить движение»)
   useLayoutEffect(() => {
     draw(reduced ? 1 : 0);
-  }, [reduced]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [reduced]);
 
   useEffect(() => {
     const ring = ringRef.current;
@@ -117,7 +117,7 @@ export default function CircleSection({
       anim.revert();
       observer.revert();
     };
-  }, [reduced]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [reduced]);
 
   return (
     <section className={styles.section}>

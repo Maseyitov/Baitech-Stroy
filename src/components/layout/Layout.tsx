@@ -1,20 +1,21 @@
-import { Outlet, ScrollRestoration, useLocation, useMatches } from "react-router-dom";
+import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import { EASE_OUT } from "@/lib/motion";
 import PageScope from "@/components/motion/PageScope";
+import SmoothScroll from "@/components/motion/SmoothScroll";
+import { useRouteHandle } from "@/hooks/useRouteHandle";
+import ContactDock from "./ContactDock";
+import CookieBanner from "./CookieBanner";
 import Header from "./Header";
 import Footer from "./Footer";
-import FloatingChat from "./FloatingChat";
 
 export default function Layout() {
   const { pathname } = useLocation();
   // Маршрут может попросить скрыть футер: { handle: { hideFooter: true } }
-  const hideFooter = useMatches().some(
-    (m) => (m.handle as { hideFooter?: boolean } | undefined)?.hideFooter,
-  );
+  const { hideFooter } = useRouteHandle();
 
   return (
-    <>
+    <SmoothScroll>
       <Header />
       {/* Плавный переход между страницами */}
       <motion.main
@@ -29,8 +30,9 @@ export default function Layout() {
         </PageScope>
       </motion.main>
       {!hideFooter && <Footer />}
-      <FloatingChat />
+      <ContactDock />
+      <CookieBanner />
       <ScrollRestoration />
-    </>
+    </SmoothScroll>
   );
 }

@@ -2,22 +2,20 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import { EASE_OUT } from '@/lib/motion'
+import { useScrollLock } from '@/hooks/useScrollLock'
 import type { Catalog } from '../useCatalog'
 import { plural } from '../format'
 import FilterPanel from './FilterPanel'
 
 /** Фильтры на телефоне/планшете: выезжающая панель с кнопкой «Показать N» */
 export default function MobileFilters({ catalog, open, onClose }: { catalog: Catalog; open: boolean; onClose: () => void }) {
+  useScrollLock(open)
+
   useEffect(() => {
     if (!open) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = prev
-      window.removeEventListener('keydown', onKey)
-    }
+    return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
   const n = catalog.results.length

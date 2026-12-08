@@ -1,18 +1,16 @@
 import type { Kind, Project, SortKey } from './types'
+import { PROJECTS as ALL_PROJECTS } from '@/data/projects'
 
 /** Курс для отображения цен в долларах */
 export const USD_RATE = 87.5
 
-export const PROJECTS: Project[] = [
-  { id: 'p1', name: 'Название 1', color: '#1d5fd8', finished: true },
-  { id: 'p2', name: 'Название 2', color: '#19a974', finished: true },
-  { id: 'p3', name: 'Название 3', color: '#14325c', finished: false },
-  { id: 'p4', name: 'Название 4', color: '#6b7a90', finished: true },
-  { id: 'p5', name: 'Название 5', color: '#0b1f3a', finished: false },
-  { id: 'p6', name: 'Название 6', color: '#4f8be8', finished: false },
-  { id: 'p7', name: 'Название 7', color: '#5cc79d', finished: true },
-  { id: 'p8', name: 'Название 8', color: '#8a6d3b', finished: false },
-]
+/** Проекты для фильтра берём из общего списка src/data/projects.ts */
+export const PROJECTS: Project[] = ALL_PROJECTS.map((p) => ({
+  id: p.slug,
+  name: p.name,
+  color: p.color,
+  finished: p.finished,
+}))
 
 export const PROJECT_BY_ID = Object.fromEntries(PROJECTS.map((p) => [p.id, p]))
 

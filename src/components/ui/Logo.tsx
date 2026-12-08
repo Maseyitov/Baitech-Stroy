@@ -14,7 +14,7 @@ export default function Logo({ light, className }: Props) {
       <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
         <path d="M3 27V13L15 3l12 10v14" stroke="currentColor" strokeWidth="1.6" />
         <path d="M10 27V17h10v10" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M3 27h24" stroke="#19a974" strokeWidth="2.4" />
+        <path d="M3 27h24" stroke="var(--color-green)" strokeWidth="2.4" />
       </svg>
       <span className="font-display text-[26px] font-normal leading-none tracking-tight">
         Baitech

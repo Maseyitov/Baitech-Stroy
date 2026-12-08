@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, type Variants } from 'motion/react'
 import { EASE_OUT } from '@/lib/motion'
-import { useAlreadyPlayed } from './PageScope'
+import { useAlreadyPlayed } from './pageScopeContext'
 
 type Variant = 'up' | 'fade' | 'image'
 /** below — блок ниже экрана, above — выше экрана, visible — уже показан */

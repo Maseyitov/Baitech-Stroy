@@ -1,12 +1,8 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { PlayedContext } from './pageScopeContext'
 
 /** Страницы, которые уже показывались. Живёт, пока вкладка не обновлена (F5) или не закрыта. */
 const visited = new Set<string>()
-
-const PlayedContext = createContext(false)
-
-/** true — эту страницу уже открывали: анимации появления не нужны, всё показывается сразу */
-export const useAlreadyPlayed = () => useContext(PlayedContext)
 
 /**
  * Оборачивает страницу. Запоминает, что она уже была показана, чтобы при возвращении

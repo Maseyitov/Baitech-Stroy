@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { animate } from "animejs";
 import { useInView, useReducedMotion } from "motion/react";
-import { useAlreadyPlayed } from "./PageScope";
+import { useAlreadyPlayed } from "./pageScopeContext";
 
 const NUM = /\d(?:[ \d]*\d)?/g;
 

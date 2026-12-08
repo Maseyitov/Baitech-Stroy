@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { COMPANY, NAV_LINKS, SOCIALS } from '@/constants'
 import Logo from '@/components/ui/Logo'
+import { useScrollLock } from '@/hooks/useScrollLock'
 
 type Props = { open: boolean; onClose: () => void }
 
@@ -20,15 +21,13 @@ const ITEM = {
 }
 
 export default function MenuDrawer({ open, onClose }: Props) {
+  useScrollLock(open)
+
   useEffect(() => {
     if (!open) return
-    document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
-    }
+    return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
   return (

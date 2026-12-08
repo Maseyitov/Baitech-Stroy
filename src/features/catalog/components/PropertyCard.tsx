@@ -41,7 +41,7 @@ function PropertyCard({ item, view, currency, favorite, onFavorite }: Props) {
   return (
     <article
       className={cn(
-        'group/card relative flex w-full overflow-hidden rounded-xl bg-white transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(11,31,58,0.10)]',
+        'group/card relative flex w-full overflow-hidden rounded-xl bg-white transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(14,46,91,0.10)]',
         list ? 'flex-col md:flex-row' : 'flex-col',
         item.reserved && 'opacity-75',
       )}

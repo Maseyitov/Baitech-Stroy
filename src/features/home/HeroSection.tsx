@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Play, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import SplitTitle from "@/components/motion/SplitTitle";
 import video from "@/assets/video/hero.mp4";
@@ -35,15 +36,15 @@ function ExpandedVideo({
   startTime: number;
   onClose: () => void;
 }) {
+  useScrollLock(true);
+
   useEffect(() => {
     // gutter: stable — чтобы страница не дёргалась, когда пропадает полоса прокрутки
     document.documentElement.style.scrollbarGutter = "stable";
-    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.scrollbarGutter = "";
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [onClose]);

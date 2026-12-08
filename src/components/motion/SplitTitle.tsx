@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { animate, splitText, stagger } from "animejs";
 import { prefersReducedMotion } from "@/lib/motion";
-import { useAlreadyPlayed } from "./PageScope";
+import { useAlreadyPlayed } from "./pageScopeContext";
 
 type Props = { children: ReactNode; className?: string; delay?: number };
 
