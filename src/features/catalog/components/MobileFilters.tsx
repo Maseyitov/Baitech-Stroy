@@ -47,7 +47,7 @@ export default function MobileFilters({ catalog, open, onClose }: { catalog: Cat
                 <X size={20} />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-4 py-4">
+            <div className="thin-scroll flex-1 overflow-y-auto px-4 py-4">
               <FilterPanel catalog={catalog} />
             </div>
             <div className="border-t border-line p-4">

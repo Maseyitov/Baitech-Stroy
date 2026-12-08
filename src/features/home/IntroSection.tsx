@@ -15,10 +15,10 @@ import img4 from "../images/img4.jpg"
   Лучше всего фото 4:3, например 1600×1200 px, формат .jpg или .webp, до 300 КБ.
 ======================================================================= */
 const SLIDES: Slide[] = [
-  { image: img1, caption: 'Холл жилого комплекса «Название 1»', tone: 'blue' },
-  { image: img2, caption: 'Двор жилого комплекса «Название 2»', tone: 'green' },
-  { image: img3, caption: 'Интерьер квартиры в доме «Название 3»', tone: 'dusk' },
-  { image: img4, caption: 'Фасад бизнес-центра «Название 4»', tone: 'navy' },
+  { image: img1, caption: 'Ландшафтный парк с каскадами «Ала-Тоо Резиденс»', tone: 'blue' },
+  { image: img2, caption: 'Спортивный кластер «Чолпон-Ата Вилладж»', tone: 'green' },
+  { image: img3, caption: 'Виллы на склоне «Чолпон-Ата Вилладж»', tone: 'dusk' },
+  { image: img4, caption: 'Въезд в «Ала-Тоо Резиденс» на закате', tone: 'navy' },
 ]
 
 export default function IntroSection() {
@@ -38,7 +38,7 @@ export default function IntroSection() {
         </Reveal>
       </div>
 
-      <Reveal className="mt-16 md:mt-24 md:pl-[8vw]">
+      <Reveal className="mt-16 md:mt-20 md:pl-[8vw]">
         <h2 className="text-[clamp(2rem,3.6vw,3.25rem)]">
           Уникальные дома,
           <br />
@@ -46,8 +46,8 @@ export default function IntroSection() {
         </h2>
       </Reveal>
 
-      <div className="mt-16 grid items-center gap-10 md:mt-24 md:grid-cols-2">
-        <Reveal className="md:pl-[8vw] md:pr-10">
+      <div className="mt-10 grid items-start gap-10 md:mt-12 md:grid-cols-2">
+        <Reveal className="md:pl-[8vw] md:pr-10 md:pt-[7%]">
           <p className="max-w-[26rem] text-[13px] leading-relaxed">
             Нам важно, как человек будет чувствовать себя в построенном нами доме. Мы вкладываем
             душу в каждый элемент и продумываем всё до мелочей. Наши продукты отличаются

@@ -4,7 +4,7 @@ import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import img5 from "../images/img5.jpg";
 
 const BLOCK = {
-  value: "100",
+  value: "100+",
   caption: "проектов",
   photo: img5,
   photoAlt: "Жилой дом с террасой",

@@ -34,7 +34,7 @@ export default function PromiseSection() {
         <figure>
           <ImagePlaceholder src={PHOTOS.lobby} tone="green" alt="Ресепшн дома" className="aspect-[1.3] w-full rounded-bl-[6rem]" />
           <figcaption className="mt-3 text-right text-xs text-muted">
-            Ресепшн дома «<span className="text-blue">Название 3</span>»
+            Ресепшн дома «<span className="text-blue">Ордо Тауэр</span>»
           </figcaption>
         </figure>
         </Reveal>

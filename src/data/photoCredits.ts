@@ -1,5 +1,5 @@
 /**
- * Авторы фото с Wikimedia Commons (лицензии CC0 / CC BY / CC BY-SA).
+ * Авторы фото с Wikimedia Commons (лицензии CC0 / CC BY / CC BY-SA) и Unsplash (Unsplash License — свободное использование).
  * Лицензия CC BY требует указывать автора — список выводится на странице /credits.
  * Когда фото заменят на свои, запись можно удалить.
  */
@@ -44,33 +44,31 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "living",
-    title:
-      "A stylish living area features a modern kitchen, comfortable seating, and large windows allowing ample natural ligh.jpg",
-    author: "Shixart1985",
-    license: "CC BY 2.0",
-    url: "https://commons.wikimedia.org/wiki/File:A_stylish_living_area_features_a_modern_kitchen,_comfortable_seating,_and_large_windows_allowing_ample_natural_ligh.jpg",
+    title: "Unsplash photo-1600607687939-ce8a6c25118c",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
   },
   {
     file: "kitchen",
-    title:
-      "Creative individual working in a modern kitchen reviewing color samples and designs.jpg",
-    author: "Shixart1985",
-    license: "CC BY 2.0",
-    url: "https://commons.wikimedia.org/wiki/File:Creative_individual_working_in_a_modern_kitchen_reviewing_color_samples_and_designs.jpg",
+    title: "Unsplash photo-1556911220-bff31c812dba",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1556911220-bff31c812dba",
   },
   {
     file: "lounge",
-    title: "CX The Pier Lounge HK.jpg",
-    author: "Okadiputera",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:CX_The_Pier_Lounge_HK.jpg",
+    title: "Unsplash photo-1503174971373-b1f69850bded",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1503174971373-b1f69850bded",
   },
   {
     file: "lounge-fire",
-    title: "Danshaku Lounge 2023 interior.jpg",
-    author: "Morio",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:Danshaku_Lounge_2023_interior.jpg",
+    title: "Unsplash photo-1600210492486-724fe5c67fb0",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
   },
   {
     file: "lobby",
@@ -90,17 +88,17 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "yard-1",
-    title: "2023 Amsterdam, KNSM-eiland, Barcelona (44).jpg",
-    author: "Kleon3",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:2023_Amsterdam,_KNSM-eiland,_Barcelona_(44).jpg",
+    title: "Unsplash photo-1585320806297-9794b3e4eeae",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae",
   },
   {
     file: "yard-2",
-    title: "Bartók Béla Straße 124-126, Hof, N, 2026 Kelenföld.jpg",
-    author: "Globetrotter19",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:Bart%C3%B3k_B%C3%A9la_Stra%C3%9Fe_124-126,_Hof,_N,_2026_Kelenf%C3%B6ld.jpg",
+    title: "Unsplash photo-1600607688969-a5bfcd646154",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1600607688969-a5bfcd646154",
   },
   {
     file: "yard-3",
@@ -111,10 +109,10 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "playground-1",
-    title: "Children playing on a modern playground.jpg",
-    author: "Rusty Clark ~ 100K Photos",
-    license: "CC BY 2.0",
-    url: "https://commons.wikimedia.org/wiki/File:Children_playing_on_a_modern_playground.jpg",
+    title: "Unsplash photo-1596997000103-e597b3ca50df",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1596997000103-e597b3ca50df",
   },
   {
     file: "playground-2",
@@ -140,25 +138,24 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "gym-2",
-    title:
-      "Fitness & Wellness Center of Mandarin Oriental, Taipei 04 20260206.jpg",
-    author: "阿道",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:Fitness_%26_Wellness_Center_of_Mandarin_Oriental,_Taipei_04_20260206.jpg",
+    title: "Unsplash photo-1540497077202-7c8a3999166f",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f",
   },
   {
     file: "bedroom-1",
-    title: "Bedroom, Interior of apartment in Brisbane, 2025, 01.jpg",
-    author: "Chris Olszewski",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:Bedroom,_Interior_of_apartment_in_Brisbane,_2025,_01.jpg",
+    title: "Unsplash photo-1578683010236-d716f9a3f461",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461",
   },
   {
     file: "bedroom-2",
-    title: "Bedroom, Interior of apartment in Brisbane, 2025, 02.jpg",
-    author: "Chris Olszewski",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:Bedroom,_Interior_of_apartment_in_Brisbane,_2025,_02.jpg",
+    title: "Unsplash photo-1505693416388-ac5ce068fe85",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
   },
   {
     file: "parking-1",
@@ -170,11 +167,10 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "parking-2",
-    title:
-      "Huntington Center access entrance sign at the (Ohio) Statehouse Underground Parking Garage, Columbus, OH 2024-04-12.jpg",
-    author: "Xnatedawgx",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:Huntington_Center_access_entrance_sign_at_the_(Ohio)_Statehouse_Underground_Parking_Garage,_Columbus,_OH_2024-04-12.jpg",
+    title: "Unsplash photo-1590674899484-d5640e854abe",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1590674899484-d5640e854abe",
   },
   {
     file: "bishkek-mountains",
@@ -206,10 +202,10 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "rooftop-1",
-    title: "Culture Forum Kasugai rooftop terrace ac (3).jpg",
-    author: "Asturio Cantabrio",
-    license: "CC BY-SA 4.0",
-    url: "https://commons.wikimedia.org/wiki/File:Culture_Forum_Kasugai_rooftop_terrace_ac_(3).jpg",
+    title: "Unsplash photo-1582719508461-905c673771fd",
+    author: "Фотограф Unsplash",
+    license: "Unsplash License",
+    url: "https://images.unsplash.com/photo-1582719508461-905c673771fd",
   },
   {
     file: "rooftop-2",

@@ -55,7 +55,7 @@ export default function ComfortSection() {
         <figure>
           <ImagePlaceholder src={PHOTOS.yard_1} tone="blue" alt="Двор дома" className="aspect-[1.55] w-full rounded-bl-[6rem]" />
           <figcaption className="mt-3 text-right text-xs text-muted">
-            Двор дома «<span className="text-blue">Название 2</span>»
+            Двор дома «<span className="text-blue">Чуй Парк</span>»
           </figcaption>
         </figure>
         </Reveal>

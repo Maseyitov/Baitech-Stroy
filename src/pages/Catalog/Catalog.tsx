@@ -56,7 +56,7 @@ export default function Catalog() {
         {/* Боковая панель фильтров: прилипает и прокручивается отдельно от списка */}
         <aside
           aria-label="Фильтры"
-          className="sticky top-[76px] hidden max-h-[calc(100vh-92px)] overflow-y-auto rounded-xl bg-white p-4 [scrollbar-width:thin] lg:block"
+          className="sticky top-[76px] hidden max-h-[calc(100vh-92px)] thin-scroll overflow-y-auto rounded-xl bg-white p-4 lg:block"
         >
           <FilterPanel catalog={catalog} />
         </aside>

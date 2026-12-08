@@ -32,6 +32,9 @@ import type { LotActions } from './useLotActions'
 /** Высота двухстрочной шапки */
 const BAR = 96
 const HOUSE_TYPES = ['Вилла', 'Особняк', 'Ситихаус']
+/** Длительность перелистывания секции, мс */
+const SNAP_MS = 1300
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 type Props = { item: Property; project?: Project; similar: Property[]; actions: LotActions }
 type PlanState = { furniture: boolean; dims: boolean; level?: number }
@@ -109,9 +112,10 @@ export default function LotDesktop({ item, project, similar, actions }: Props) {
 
     const scrollToY = (y: number, id: string) => {
       setActive(id)
-      lockUntil.current = Date.now() + 1100
-      busyUntil = Date.now() + 1000
-      if (lenis) lenis.scrollTo(y, { duration: 0.95, lock: true, force: true })
+      lockUntil.current = Date.now() + SNAP_MS + 150
+      busyUntil = Date.now() + SNAP_MS
+      // Мягкий разгон и мягкое торможение — переход без рывка в начале
+      if (lenis) lenis.scrollTo(y, { duration: SNAP_MS / 1000, easing: easeInOutCubic, lock: true, force: true })
       else window.scrollTo({ top: y, behavior: 'smooth' })
     }
 
@@ -217,24 +221,28 @@ export default function LotDesktop({ item, project, similar, actions }: Props) {
     </>
   )
 
-  const screen = 'relative h-[calc(100svh-96px)] min-h-[600px]'
+  // Текущая секция в полном масштабе, соседние чуть приближены и притушены — при перелистывании появляется глубина
+  const screen = (id: string) =>
+    cn('lot-screen relative h-[calc(100svh-96px)] min-h-[600px] overflow-hidden', active === id && 'is-current')
 
   return (
     <div style={{ paddingTop: BAR }} className="ml-[260px] bg-white">
       {createPortal(fixed, document.body)}
 
       {/* Видео */}
-      <section id="lot-video" className={cn(screen, 'overflow-hidden bg-navy-deep text-white')}>
-        {/* Медленное «киношное» приближение интерьера */}
-        <motion.img
-          src={item.kind === 'living' ? PHOTOS.living : (project?.image ?? PHOTOS.lobby)}
-          alt=""
-          initial={{ scale: 1.15 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 14, ease: 'linear' }}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-navy-deep/45" />
+      <section id="lot-video" className={cn(screen('video'), 'overflow-hidden bg-navy-deep text-white')}>
+        {/* Медленное «киношное» приближение интерьера. Обёртка — чтобы эффект глубины секции и зум фото не мешали друг другу */}
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.img
+            src={item.kind === 'living' ? PHOTOS.living : (project?.image ?? PHOTOS.lobby)}
+            alt=""
+            initial={{ scale: 1.15 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 14, ease: 'linear' }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-navy-deep/45" />
+        </div>
         <div className="relative flex h-full flex-col items-center justify-center px-10 pt-10 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -259,7 +267,8 @@ export default function LotDesktop({ item, project, similar, actions }: Props) {
       </section>
 
       {/* Виды из окон */}
-      <section id="lot-views" className={cn(screen, 'overflow-hidden bg-navy-deep')}>
+      <section id="lot-views" className={cn(screen('views'), 'overflow-hidden bg-navy-deep')}>
+        <div className="absolute inset-0">
         <AnimatePresence initial={false}>
           <motion.div
             key={views[view]?.src}
@@ -272,13 +281,14 @@ export default function LotDesktop({ item, project, similar, actions }: Props) {
             <Panorama src={views[view]?.src ?? PHOTOS.bishkek_mountains} className="h-full" />
           </motion.div>
         </AnimatePresence>
+        </div>
         <p className="pointer-events-none absolute right-8 top-6 text-[13px] text-white drop-shadow">
           {views[view]?.label} · {item.floor} этаж
         </p>
       </section>
 
       {/* Планировки */}
-      <section id="lot-plans" className={cn(screen, 'flex items-center justify-center bg-white px-16 py-14')}>
+      <section id="lot-plans" className={cn(screen('plans'), 'flex items-center justify-center bg-white px-16 py-14')}>
         <AnimatePresence mode="wait">
           <motion.div
             key={`${plan.level}-${plan.furniture}-${plan.dims}`}
@@ -329,19 +339,19 @@ export default function LotDesktop({ item, project, similar, actions }: Props) {
       </section>
 
       {/* Галерея */}
-      <section id="lot-gallery" className={screen}>
+      <section id="lot-gallery" className={screen('gallery')}>
         <PhotoSlider slides={gallery} className="h-full" />
       </section>
 
       {/* На генплане */}
-      <section id="lot-genplan" className={cn(screen, 'overflow-hidden')}>
+      <section id="lot-genplan" className={cn(screen('genplan'), 'overflow-hidden')}>
         <MasterPlan item={item} project={project} />
         <p className="absolute right-8 top-6 rounded-full bg-white/90 px-4 py-2 text-[12px] backdrop-blur">{project?.address}</p>
       </section>
 
       {/* На этаже */}
       {!house && (
-        <section id="lot-floor" className={cn(screen, 'flex bg-white')}>
+        <section id="lot-floor" className={cn(screen('floor'), 'flex bg-white')}>
           <div className="flex w-[60px] shrink-0 items-center justify-center border-r border-line/60">
             <span className="-rotate-90 whitespace-nowrap text-[12px] text-muted">Этаж {item.floor}</span>
           </div>
@@ -363,10 +373,10 @@ export default function LotDesktop({ item, project, similar, actions }: Props) {
 
       {!house && (
         <>
-          <section id="lot-hall" className={screen}>
+          <section id="lot-hall" className={screen('hall')}>
             <PhotoSlider slides={HALL_PHOTOS} title={item.kind === 'living' ? 'Приквартирный холл' : 'Входная группа'} className="h-full" />
           </section>
-          <section id="lot-lobby" className={screen}>
+          <section id="lot-lobby" className={screen('lobby')}>
             <PhotoSlider slides={LOBBY_PHOTOS} title="Лобби" className="h-full" />
           </section>
         </>
