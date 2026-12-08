@@ -13,6 +13,10 @@ import Favorites from '@/pages/Favorites/Favorites'
 import Compare from '@/pages/Compare/Compare'
 import Method from '@/pages/Method/Method'
 import Credits from '@/pages/Credits/Credits'
+import Collection from '@/pages/Collection/Collection'
+import CollectionType from '@/pages/Collection/CollectionType'
+import Commercial from '@/pages/Commercial/Commercial'
+import Seismo from '@/pages/Seismo/Seismo'
 import NotFound from '@/pages/NotFound/NotFound'
 
 export const router = createBrowserRouter([
@@ -33,6 +37,10 @@ export const router = createBrowserRouter([
       { path: `${CATALOG_PATH.slice(1)}/favorite`, element: <Favorites /> },
       { path: `${CATALOG_PATH.slice(1)}/compare`, element: <Compare /> },
       { path: `${CATALOG_PATH.slice(1)}/:id`, element: <Property /> },
+      { path: 'collection', element: <Collection /> },
+      { path: 'collection/:type', element: <CollectionType /> },
+      { path: 'commercial', element: <Commercial /> },
+      { path: 'seismo', element: <Seismo /> },
       { path: 'credits', element: <Credits /> },
       { path: '*', element: <NotFound /> },
     ],
