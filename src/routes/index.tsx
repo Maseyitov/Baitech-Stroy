@@ -8,6 +8,9 @@ import Projects from '@/pages/Projects/Projects'
 import Project from '@/pages/Project/Project'
 import Contact from '@/pages/Contact/Contact'
 import Catalog from '@/pages/Catalog/Catalog'
+import Property from '@/pages/Property/Property'
+import Favorites from '@/pages/Favorites/Favorites'
+import Compare from '@/pages/Compare/Compare'
 import Method from '@/pages/Method/Method'
 import Credits from '@/pages/Credits/Credits'
 import NotFound from '@/pages/NotFound/NotFound'
@@ -27,6 +30,9 @@ export const router = createBrowserRouter([
       { path: 'contact', element: <Contact /> },
       // handle.hideFooter — Layout не рисует футер (страница с фильтрами, как приложение)
       { path: CATALOG_PATH.slice(1), element: <Catalog />, handle: { hideFooter: true } },
+      { path: `${CATALOG_PATH.slice(1)}/favorite`, element: <Favorites /> },
+      { path: `${CATALOG_PATH.slice(1)}/compare`, element: <Compare /> },
+      { path: `${CATALOG_PATH.slice(1)}/:id`, element: <Property /> },
       { path: 'credits', element: <Credits /> },
       { path: '*', element: <NotFound /> },
     ],

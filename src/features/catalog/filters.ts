@@ -94,3 +94,44 @@ export function countActive(f: FilterState) {
     f.sides.length
   )
 }
+
+/* ---------- Фильтры ⇄ адрес страницы: ссылкой на подборку можно поделиться ---------- */
+
+const LIST_KEYS = { projects: 'project', types: 'type', features: 'feature', views: 'view', sides: 'side' } as const
+const SORTS: SortKey[] = ['price-desc', 'price-asc', 'area-desc', 'area-asc', 'ppm-asc']
+
+export function filtersToParams(f: FilterState, sort: SortKey): URLSearchParams {
+  const p = new URLSearchParams()
+  if (f.kind !== 'living') p.set('kind', f.kind)
+  if (f.query.trim()) p.set('q', f.query.trim())
+  for (const [field, key] of Object.entries(LIST_KEYS) as [keyof typeof LIST_KEYS, string][])
+    if (f[field].length) p.set(key, f[field].join(','))
+  if (f.bedrooms.length) p.set('bedrooms', f.bedrooms.join(','))
+  for (const key of RANGE_KEYS) {
+    const r = f.ranges[key]
+    if (r) p.set(key, `${r[0]}-${r[1]}`)
+  }
+  if (f.finished) p.set('finished', '1')
+  if (f.finishing) p.set('finishing', '1')
+  if (f.hideReserved) p.set('free', '1')
+  if (sort !== 'price-desc') p.set('sort', sort)
+  return p
+}
+
+export function paramsToFilters(p: URLSearchParams): { filters: FilterState; sort: SortKey } {
+  const f = createFilters(p.get('kind') === 'commercial' ? 'commercial' : 'living')
+  const list = (key: string) => (p.get(key) ?? '').split(',').filter(Boolean)
+  f.query = p.get('q') ?? ''
+  for (const [field, key] of Object.entries(LIST_KEYS) as [keyof typeof LIST_KEYS, string][]) f[field] = list(key)
+  f.projects = f.projects.filter((id) => PROJECT_BY_ID[id])
+  f.bedrooms = list('bedrooms').map(Number).filter((n) => n >= 1 && n <= 5)
+  for (const key of RANGE_KEYS) {
+    const m = /^(-?[\d.]+)-(-?[\d.]+)$/.exec(p.get(key) ?? '')
+    if (m) f.ranges[key] = [Number(m[1]), Number(m[2])]
+  }
+  f.finished = p.get('finished') === '1'
+  f.finishing = p.get('finishing') === '1'
+  f.hideReserved = p.get('free') === '1'
+  const s = p.get('sort') as SortKey
+  return { filters: f, sort: SORTS.includes(s) ? s : 'price-desc' }
+}

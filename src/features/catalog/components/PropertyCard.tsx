@@ -1,6 +1,7 @@
 import { memo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Bookmark, Check, Sparkles, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, Bookmark, Check, GitCompareArrows, Sparkles, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import type { Currency, Property, ViewMode } from '../types'
 import { PROJECT_BY_ID } from '../options'
@@ -17,9 +18,11 @@ type Props = {
   currency: Currency
   favorite: boolean
   onFavorite: (id: string) => void
+  compared?: boolean
+  onCompare?: (id: string) => void
 }
 
-function PropertyCard({ item, view, currency, favorite, onFavorite }: Props) {
+function PropertyCard({ item, view, currency, favorite, onFavorite, compared, onCompare }: Props) {
   const [featuresOpen, setFeaturesOpen] = useState(false)
   const project = PROJECT_BY_ID[item.projectId]
   const list = view === 'list'
@@ -60,7 +63,14 @@ function PropertyCard({ item, view, currency, favorite, onFavorite }: Props) {
               <Area value={item.area} />
             </div>
           )}
-          <p className="font-display text-[15px] text-blue">{project?.name}</p>
+          {/* Растянутая ссылка: вся верхняя часть карточки ведёт на страницу объекта */}
+          <Link
+            to={`/podbor/${item.id}`}
+            className="group/link inline-flex items-center gap-1 font-display text-[15px] text-blue after:absolute after:inset-x-0 after:top-0 after:h-[120px] hover:text-green"
+          >
+            {project?.name}
+            <ArrowUpRight size={14} className="opacity-0 transition-opacity group-hover/link:opacity-100" />
+          </Link>
           <dl className="mt-2 grid grid-flow-col auto-cols-fr divide-x divide-line/60">
             {facts.map((f) => (
               <div key={f.label} className="min-w-0 px-2 first:pl-0">
@@ -120,6 +130,21 @@ function PropertyCard({ item, view, currency, favorite, onFavorite }: Props) {
             <p className="text-[10px] text-muted">{formatPpm(item.ppm, currency)}</p>
           </div>
           <div className="flex gap-1.5">
+            {onCompare && (
+              <button
+                type="button"
+                aria-label={compared ? 'Убрать из сравнения' : 'Сравнить'}
+                title={compared ? 'Убрать из сравнения' : 'Сравнить'}
+                aria-pressed={compared}
+                onClick={() => onCompare(item.id)}
+                className={cn(
+                  'grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition-colors',
+                  compared ? 'border-blue bg-blue text-white' : 'border-line hover:border-navy',
+                )}
+              >
+                <GitCompareArrows size={14} />
+              </button>
+            )}
             <button
               type="button"
               aria-expanded={featuresOpen}
