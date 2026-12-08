@@ -7,6 +7,7 @@ import Services from '@/pages/Services/Services'
 import Projects from '@/pages/Projects/Projects'
 import Contact from '@/pages/Contact/Contact'
 import Catalog from '@/pages/Catalog/Catalog'
+import Method from '@/pages/Method/Method'
 import NotFound from '@/pages/NotFound/NotFound'
 
 export const router = createBrowserRouter([
@@ -15,6 +16,8 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
+      // pinHeader — шапка не прячется: под ней липкое подменю разделов
+      { path: 'metod', element: <Method />, handle: { pinHeader: true } },
       { path: 'about', element: <About /> },
       { path: 'services', element: <Services /> },
       { path: 'projects', element: <Projects /> },
