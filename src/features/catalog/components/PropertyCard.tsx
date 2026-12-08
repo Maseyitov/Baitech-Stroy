@@ -1,11 +1,12 @@
-import { memo, useState } from 'react'
+import { memo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, Bookmark, Check, GitCompareArrows, Sparkles, X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import type { Currency, Property, ViewMode } from '../types'
 import { PROJECT_BY_ID } from '../options'
 import { bedroomsLabel, formatNumber, formatPpm, formatPrice } from '../format'
+import { propertyPath } from '../lot'
 import { FloorSchematic, PlanSchematic } from './FloorPlan'
 import PlanSlider from './PlanSlider'
 
@@ -26,6 +27,19 @@ function PropertyCard({ item, view, currency, favorite, onFavorite, compared, on
   const [featuresOpen, setFeaturesOpen] = useState(false)
   const project = PROJECT_BY_ID[item.projectId]
   const list = view === 'list'
+  const navigate = useNavigate()
+  const href = propertyPath(item)
+  // Где нажали: если палец/мышь сдвинулись (листали планировки) — это не клик по карточке
+  const down = useRef<{ x: number; y: number } | null>(null)
+
+  const onCardClick = (e: React.MouseEvent) => {
+    const target = e.target as HTMLElement
+    if (target.closest('a, button, input, label')) return
+    const start = down.current
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) return
+    if (e.metaKey || e.ctrlKey) window.open(href, '_blank')
+    else navigate(href)
+  }
 
   const slides = item.plans?.length
     ? item.plans.map((src, i) => <img key={src} src={src} alt={`Планировка, слайд ${i + 1}`} className="h-full w-full object-contain" draggable={false} />)
@@ -43,8 +57,10 @@ function PropertyCard({ item, view, currency, favorite, onFavorite, compared, on
 
   return (
     <article
+      onPointerDown={(e) => (down.current = { x: e.clientX, y: e.clientY })}
+      onClick={onCardClick}
       className={cn(
-        'group/card relative flex w-full overflow-hidden rounded-xl bg-white transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(14,46,91,0.10)]',
+        'group/card relative flex w-full cursor-pointer overflow-hidden rounded-xl bg-white transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(14,46,91,0.10)]',
         list ? 'flex-col md:flex-row' : 'flex-col',
         item.reserved && 'opacity-75',
       )}
@@ -63,13 +79,13 @@ function PropertyCard({ item, view, currency, favorite, onFavorite, compared, on
               <Area value={item.area} />
             </div>
           )}
-          {/* Растянутая ссылка: вся верхняя часть карточки ведёт на страницу объекта */}
+          {/* Вся карточка ведёт на страницу объекта; ссылка — для клавиатуры и «открыть в новой вкладке» */}
           <Link
-            to={`/podbor/${item.id}`}
-            className="group/link inline-flex items-center gap-1 font-display text-[15px] text-blue after:absolute after:inset-x-0 after:top-0 after:h-[120px] hover:text-green"
+            to={href}
+            className="inline-flex items-center gap-1 self-start font-display text-[15px] text-blue transition-colors group-hover/card:text-green"
           >
             {project?.name}
-            <ArrowUpRight size={14} className="opacity-0 transition-opacity group-hover/link:opacity-100" />
+            <ArrowUpRight size={14} className="opacity-0 transition-opacity group-hover/card:opacity-100" />
           </Link>
           <dl className="mt-2 grid grid-flow-col auto-cols-fr divide-x divide-line/60">
             {facts.map((f) => (

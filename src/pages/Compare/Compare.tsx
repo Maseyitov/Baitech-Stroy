@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { propertyPath } from '@/features/catalog/lot'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { PROPERTIES } from '@/features/catalog/data'
@@ -53,7 +54,7 @@ export default function Compare() {
                     <div className="h-[150px] pr-8">
                       <PlanSchematic seed={p.seed} levels={1} terrace={p.features.includes('Терраса')} />
                     </div>
-                    <Link to={`/podbor/${p.id}`} className="mt-3 block font-display text-[16px] text-blue hover:text-green">
+                    <Link to={propertyPath(p)} className="mt-3 block font-display text-[16px] text-blue hover:text-green">
                       №{p.number}
                     </Link>
                   </th>

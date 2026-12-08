@@ -34,7 +34,19 @@ function splitRooms(r: Rect, rand: () => number, depth = 0): Rect[] {
 
 const NAVY = 'var(--color-navy)'
 
-function Level({ seed, x, label, terrace }: { seed: number; x: number; label?: string; terrace: boolean }) {
+type LevelProps = {
+  seed: number
+  x: number
+  label?: string
+  terrace: boolean
+  furniture: boolean
+  /** Метров в одной единице схемы; если задано — подписываются размеры */
+  scale?: number
+}
+
+const m = (v: number) => v.toFixed(1).replace('.', ',')
+
+function Level({ seed, x, label, terrace, furniture, scale }: LevelProps) {
   const rand = rng(seed)
   const w = 70 + rand() * 25
   const h = 60 + rand() * 25
@@ -71,18 +83,35 @@ function Level({ seed, x, label, terrace }: { seed: number; x: number; label?: s
             {/* «Дверной проём» — разрыв в стене */}
             <line x1={r.x + r.w * 0.3} y1={r.y} x2={r.x + r.w * 0.3 + 4} y2={r.y} stroke="#fff" strokeWidth={1.2} />
             {/* Мебель: кровать в больших комнатах, стол в средних */}
-            {!wet && area > 520 && (
+            {furniture && !wet && area > 520 && (
               <rect x={r.x + r.w / 2 - 6} y={r.y + r.h / 2 - 7} width={12} height={14} rx={1} fill="none" stroke={NAVY} strokeWidth={0.35} opacity={0.6} />
             )}
-            {!wet && area > 260 && area <= 520 && (
+            {furniture && !wet && area > 260 && area <= 520 && (
               <circle cx={r.x + r.w / 2} cy={r.y + r.h / 2} r={3.5} fill="none" stroke={NAVY} strokeWidth={0.35} opacity={0.6} />
             )}
-            {wet && <circle cx={r.x + r.w / 2} cy={r.y + r.h / 2} r={1.6} fill="none" stroke="var(--color-blue)" strokeWidth={0.4} />}
+            {scale && area > 300 && (
+              <text x={r.x + r.w / 2} y={r.y + r.h / 2 + (furniture ? 11 : 1.5)} textAnchor="middle" fontSize={3.2} fill="var(--color-navy)" fontFamily="var(--font-sans)">
+                {m(r.w * scale)}×{m(r.h * scale)}
+              </text>
+            )}
+            {furniture && wet && <circle cx={r.x + r.w / 2} cy={r.y + r.h / 2} r={1.6} fill="none" stroke="var(--color-blue)" strokeWidth={0.4} />}
           </g>
         )
       })}
+      {scale && (
+        <g fontSize={3.4} fill="var(--color-muted)" fontFamily="var(--font-sans)" stroke="none">
+          <line x1={outline.x} y1={outline.y - 4} x2={outline.x + outline.w} y2={outline.y - 4} stroke="var(--color-muted)" strokeWidth={0.3} />
+          <text x={outline.x + outline.w / 2} y={outline.y - 5.2} textAnchor="middle">
+            {m(outline.w * scale)} м
+          </text>
+          <line x1={outline.x - 4} y1={outline.y} x2={outline.x - 4} y2={outline.y + outline.h} stroke="var(--color-muted)" strokeWidth={0.3} />
+          <text x={outline.x - 5.2} y={outline.y + outline.h / 2} textAnchor="middle" transform={`rotate(-90 ${outline.x - 5.2} ${outline.y + outline.h / 2})`}>
+            {m(outline.h * scale)} м
+          </text>
+        </g>
+      )}
       {label && (
-        <text x={x + 50} y={98} textAnchor="middle" fontSize={5} fill="var(--color-muted)" fontFamily="var(--font-sans)">
+        <text x={x + 50} y={98} textAnchor="middle" fontSize={3.6} fill="var(--color-muted)" fontFamily="var(--font-sans)">
           {label}
         </text>
       )}
@@ -92,25 +121,40 @@ function Level({ seed, x, label, terrace }: { seed: number; x: number; label?: s
 
 const rectProps = (r: Rect) => ({ x: r.x, y: r.y, width: r.w, height: r.h })
 
-/** Все уровни квартиры рядом */
+/** Все уровни квартиры рядом (или один, если задан level) */
 export const PlanSchematic = memo(function PlanSchematic({
   seed,
   levels,
   terrace,
+  furniture = true,
+  dimensions = false,
+  area,
+  level,
 }: {
   seed: number
   levels: number
   terrace: boolean
+  furniture?: boolean
+  dimensions?: boolean
+  /** Площадь, м² — для подписи размеров */
+  area?: number
+  /** Показать только этот уровень (с нуля) */
+  level?: number
 }) {
+  const shown = level === undefined ? Array.from({ length: levels }, (_, i) => i) : [level]
+  // Масштаб: средний уровень схемы ~ 80×70 единиц, на него приходится area / levels м²
+  const scale = dimensions && area ? Math.sqrt(area / levels / 5600) : undefined
   return (
-    <svg viewBox={`0 0 ${levels * 100} 100`} className="h-full w-full" role="img" aria-label="Схема планировки">
-      {Array.from({ length: levels }, (_, i) => (
+    <svg viewBox={`0 0 ${shown.length * 100} 100`} className="h-full w-full" role="img" aria-label="Схема планировки">
+      {shown.map((lv, i) => (
         <Level
-          key={i}
-          seed={seed + i * 7919}
+          key={lv}
+          seed={seed + lv * 7919}
           x={i * 100}
-          label={levels > 1 ? `${i + 1} уровень` : undefined}
-          terrace={terrace && i === levels - 1}
+          label={levels > 1 ? `${lv + 1} уровень` : undefined}
+          terrace={terrace && lv === levels - 1}
+          furniture={furniture}
+          scale={scale}
         />
       ))}
     </svg>
@@ -118,7 +162,7 @@ export const PlanSchematic = memo(function PlanSchematic({
 })
 
 /** Где объект на этаже: контур секции, нужная квартира подсвечена */
-export const FloorSchematic = memo(function FloorSchematic({ seed }: { seed: number }) {
+export const FloorSchematic = memo(function FloorSchematic({ seed, label = true }: { seed: number; label?: boolean }) {
   const rand = rng(seed + 31)
   const cols = 3 + Math.floor(rand() * 2)
   const target = Math.floor(rand() * cols * 2)
@@ -143,9 +187,9 @@ export const FloorSchematic = memo(function FloorSchematic({ seed }: { seed: num
         )
       })}
       <rect x={20} y={46} width={160} height={8} fill="var(--color-surface)" stroke={NAVY} strokeWidth={0.4} />
-      <text x={100} y={96} textAnchor="middle" fontSize={6} fill="var(--color-muted)" fontFamily="var(--font-sans)">
+      {label && <text x={100} y={96} textAnchor="middle" fontSize={6} fill="var(--color-muted)" fontFamily="var(--font-sans)">
         Расположение на этаже
-      </text>
+      </text>}
     </svg>
   )
 })

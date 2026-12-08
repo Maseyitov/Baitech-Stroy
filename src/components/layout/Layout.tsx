@@ -13,25 +13,29 @@ import Footer from "./Footer";
 export default function Layout() {
   const { pathname } = useLocation();
   // Маршрут может попросить скрыть футер: { handle: { hideFooter: true } }
-  const { hideFooter } = useRouteHandle();
+  const { hideFooter, hideHeader, footerMobileOnly } = useRouteHandle();
 
   return (
     <SmoothScroll>
       <LeadModalProvider>
-      <Header />
+      {!hideHeader && <Header />}
       {/* Плавный переход между страницами */}
       <motion.main
         key={pathname}
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: EASE_OUT }}
-        className="pt-[60px]"
+        className={hideHeader ? undefined : "pt-[60px]"}
       >
         <PageScope path={pathname}>
           <Outlet />
         </PageScope>
       </motion.main>
-      {!hideFooter && <Footer />}
+      {!hideFooter && (
+        <div className={footerMobileOnly ? "lg:hidden" : undefined}>
+          <Footer />
+        </div>
+      )}
       <ContactDock />
       <CookieBanner />
       <ScrollRestoration />

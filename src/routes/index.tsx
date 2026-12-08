@@ -34,7 +34,7 @@ export const router = createBrowserRouter([
       { path: podbor, ...page(() => import('@/pages/Catalog/Catalog')), handle: { hideFooter: true } },
       { path: `${podbor}/favorite`, ...page(() => import('@/pages/Favorites/Favorites')) },
       { path: `${podbor}/compare`, ...page(() => import('@/pages/Compare/Compare')) },
-      { path: `${podbor}/:id`, ...page(() => import('@/pages/Property/Property')) },
+      { path: `${podbor}/:id`, ...page(() => import('@/pages/Property/Property')), handle: { hideHeader: true, footerMobileOnly: true } },
 
       { path: 'collection', ...page(() => import('@/pages/Collection/Collection')) },
       { path: 'collection/:type', ...page(() => import('@/pages/Collection/CollectionType')) },
