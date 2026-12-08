@@ -8,6 +8,7 @@ import Projects from '@/pages/Projects/Projects'
 import Contact from '@/pages/Contact/Contact'
 import Catalog from '@/pages/Catalog/Catalog'
 import Method from '@/pages/Method/Method'
+import Credits from '@/pages/Credits/Credits'
 import NotFound from '@/pages/NotFound/NotFound'
 
 export const router = createBrowserRouter([
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
       { path: 'contact', element: <Contact /> },
       // handle.hideFooter — Layout не рисует футер (страница с фильтрами, как приложение)
       { path: CATALOG_PATH.slice(1), element: <Catalog />, handle: { hideFooter: true } },
+      { path: 'credits', element: <Credits /> },
       { path: '*', element: <NotFound /> },
     ],
   },

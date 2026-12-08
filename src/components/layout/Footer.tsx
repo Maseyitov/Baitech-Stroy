@@ -50,6 +50,8 @@ export default function Footer() {
       <div className="mx-auto mt-12 max-w-4xl space-y-1.5 text-center text-[10px] leading-relaxed text-white/70">
         <p>
           <Link to="/contact" className="underline hover:text-green">Правовая информация</Link>
+          <span className="mx-2">·</span>
+          <Link to="/credits" className="underline hover:text-green">Авторы фото</Link>
         </p>
         <p>Данный сайт носит исключительно информационный характер и ни при каких условиях не является публичной офертой.</p>
         <p>{COMPANY.legal} {COMPANY.address}</p>

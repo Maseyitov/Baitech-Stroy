@@ -21,6 +21,7 @@ import mountain from '@/features/images/img1.jpg'
 import poolCourts from '@/features/images/img2.jpg'
 import cliff from '@/features/images/img3.jpg'
 import estate from '@/features/images/img5.jpg'
+import { PHOTOS as P } from '@/assets/photos'
 
 /*
  * Страница «Метод BAITECH» — наш подход к строительству.
@@ -39,7 +40,8 @@ const SECTIONS: SectionLink[] = [
 ]
 
 const HERO_SLIDES: MediaSlide[] = [
-  { src: tower, caption: 'Фасад дома «Ордо Тауэр»' },
+  { src: P.facade_glass, caption: 'Фасад дома «Ордо Тауэр»' },
+  { src: tower, caption: 'Вечерний силуэт «Ордо Тауэр»' },
   { src: mansion, caption: 'Входная группа «Арча Хаус»' },
   { src: mountain, caption: 'Панорама «Ала-Тоо Резиденс»' },
   { src: estate, caption: 'Квартал «Чуй Парк» с высоты' },
@@ -49,39 +51,42 @@ const HERO_SLIDES: MediaSlide[] = [
 const STYLE_SLIDES: MediaSlide[] = [
   { src: palace, caption: 'Лобби «Ордо Тауэр»' },
   { src: mansion, caption: 'Входная группа «Арча Хаус»' },
-  { caption: 'Фото: холл жилого этажа' },
-  { caption: 'Фото: лестница и детали отделки' },
+  { src: P.hall, caption: 'Холл жилого этажа «Арча Хаус»' },
+  { src: P.facade_gold, caption: 'Детали фасада «BAITECH Плаза»' },
 ]
 
 const SPORT_SLIDES: MediaSlide[] = [
   { src: poolCourts, caption: 'Бассейн и корты «Чолпон-Ата Вилладж»' },
-  { caption: 'Фото: тренажёрный зал' },
-  { caption: 'Фото: воркаут-площадка во дворе' },
+  { src: P.gym_1, caption: 'Тренажёрный зал «Ордо Тауэр»' },
+  { src: P.gym_2, caption: 'Зал функционального тренинга «Ала-Тоо Резиденс»' },
 ]
 
 const KIDS_SLIDES: MediaSlide[] = [
-  { caption: 'Фото: детская площадка во дворе' },
-  { caption: 'Фото: игровая комната в лобби' },
+  { src: P.playground_2, caption: 'Детская площадка во дворе «Чуй Парк»' },
+  { src: P.playground_1, caption: 'Игровой городок «Ала-Тоо Резиденс»' },
+  { src: P.playground_3, caption: 'Площадка для малышей «Арча Хаус»' },
   { src: estate, caption: 'Двор без машин в «Чуй Парк»' },
 ]
 
 const LOUNGE_SLIDES: MediaSlide[] = [
-  { caption: 'Фото: гостиная для жителей' },
-  { caption: 'Фото: коворкинг в лобби' },
+  { src: P.lounge, caption: 'Гостиная для жителей «Ордо Тауэр»' },
+  { src: P.lounge_fire, caption: 'Каминный зал «Арча Хаус»' },
   { src: palace, caption: 'Двухсветное лобби «Ордо Тауэр»' },
 ]
 
 const WIDE_SLIDES: MediaSlide[] = [
   { src: cliff, caption: 'Виллы «Чолпон-Ата Вилладж»' },
+  { src: P.bishkek_mountains, caption: 'Вид на хребет Ала-Тоо из «Ала-Тоо Резиденс»' },
   { src: city, caption: 'Вечерний Бишкек с крыши «BAITECH Плаза»' },
-  { src: estate, caption: 'Парк внутри квартала «Чуй Парк»' },
+  { src: P.yard_1, caption: 'Сад внутри квартала «Чуй Парк»' },
+  { src: P.issyk_kul_1, caption: 'Берег Иссык-Куля у «Чолпон-Ата Вилладж»' },
   { src: mountain, caption: 'Терраса пентхауса «Ала-Тоо Резиденс»' },
 ]
 
 const PARKING_SLIDES: MediaSlide[] = [
-  { caption: 'Фото: въезд в паркинг' },
-  { caption: 'Фото: машино-места и навигация' },
-  { caption: 'Фото: лифтовой холл в паркинге' },
+  { src: P.parking_1, caption: 'Паркинг «Ордо Тауэр»' },
+  { src: P.parking_2, caption: 'Навигация в паркинге «BAITECH Плаза»' },
+  { src: P.lobby, caption: 'Лифтовой холл «Ордо Тауэр»' },
 ]
 
 export default function Method() {
@@ -158,7 +163,7 @@ export default function Method() {
         </p>
       </FeatureRow>
 
-      <FeatureRow title="Комфорт на годы" media={<Photo src={estate} alt="Двор квартала «Чуй Парк»" parallax className="aspect-[4/3] rounded-tl-[clamp(40px,7vw,110px)]" />} mediaRight>
+      <FeatureRow title="Комфорт на годы" media={<Photo src={P.yard_2} alt="Двор квартала «Чуй Парк»" parallax className="aspect-[4/3] rounded-tl-[clamp(40px,7vw,110px)]" />} mediaRight>
         <p>
           Ещё на этапе проекта мы продумываем, как жители будут проводить будни и выходные: где гулять с детьми, где
           заниматься спортом, где встречаться с соседями и куда поставить велосипед.
@@ -188,7 +193,7 @@ export default function Method() {
       </CircleQuote>
 
       {/* Среда для жизни */}
-      <FeatureRow id="sreda" title="Среда для жизни" media={<Photo src={estate} alt="Парк внутри квартала" parallax className="aspect-[4/3] rounded-tl-[clamp(40px,7vw,110px)]" />}>
+      <FeatureRow id="sreda" title="Среда для жизни" media={<Photo src={P.yard_3} alt="Двор без машин в «Арча Хаус»" parallax className="aspect-[4/3] rounded-tl-[clamp(40px,7vw,110px)]" />}>
         <p>
           Двор — это продолжение квартиры. Мы делаем его садом без машин: тихие зоны для отдыха, площадки для детей и
           спорта разведены так, чтобы никто никому не мешал.
@@ -240,14 +245,14 @@ export default function Method() {
         <LineReveal lines={['Хорошо устроенная жизнь']} className="text-[clamp(28px,4vw,56px)]" />
       </section>
 
-      <FeatureRow title="Продуманные планировки" mediaRight media={<Photo alt="Фото: кухня-гостиная" className="aspect-[4/3] rounded-bl-[clamp(40px,7vw,110px)]" />}>
+      <FeatureRow title="Продуманные планировки" mediaRight media={<Photo src={P.living} alt="Кухня-гостиная в «Арча Хаус»" className="aspect-[4/3] rounded-bl-[clamp(40px,7vw,110px)]" />}>
         <p>
           Каждую планировку мы проверяем по десяткам параметров и дорабатываем, пока она не станет идеальной. Только
           после этого проектируем сам дом — а не наоборот.
         </p>
       </FeatureRow>
 
-      <FeatureRow media={<Photo alt="Фото: спальня с гардеробной" className="aspect-[4/3] rounded-tr-[clamp(40px,7vw,110px)]" />}>
+      <FeatureRow media={<Photo src={P.bedroom_1} alt="Спальня в «Ала-Тоо Резиденс»" className="aspect-[4/3] rounded-tr-[clamp(40px,7vw,110px)]" />}>
         <p>
           Люди живут по-разному, поэтому в каждом доме десятки вариантов квартир. Общее у них одно: нет пустых метров,
           мебель встаёт без компромиссов, места для хранения уже предусмотрены, у мастер-спальни — своя ванная, а
