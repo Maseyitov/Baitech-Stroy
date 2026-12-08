@@ -19,7 +19,7 @@ import LeadForm from '@/components/forms/LeadForm'
 import { useLeadModal } from '@/components/forms/leadModalContext'
 import NotFound from '@/pages/NotFound/NotFound'
 
-const ProjectsMap = lazy(() => import('@/features/projects/ProjectsMap'))
+const PinMap = lazy(() => import('@/components/ui/PinMap'))
 
 const DOCS = ['Разрешение на строительство', 'Проектная декларация', 'Заключение госэкспертизы', 'Договор долевого участия (образец)']
 
@@ -47,6 +47,9 @@ export default function Project() {
     }
     return [...groups].sort((a, b) => b[1].count - a[1].count)
   }, [slug])
+
+  // Мемо — иначе карта пересоздаётся при каждой перерисовке
+  const pins = useMemo(() => (project ? [{ id: project.slug, name: project.name, coords: project.coords, color: project.color }] : []), [project])
 
   if (!project) return <NotFound />
 
@@ -169,7 +172,7 @@ export default function Project() {
             </ul>
           </div>
           <Suspense fallback={<div className="h-[420px] animate-pulse rounded-2xl bg-surface" />}>
-            <ProjectsMap projects={[p]} focus={p} className="h-[420px] overflow-hidden rounded-tl-[clamp(40px,6vw,90px)] md:h-[560px]" />
+            <PinMap pins={pins} focus={p.coords} label="Расположение" className="h-[420px] overflow-hidden rounded-tl-[clamp(40px,6vw,90px)] md:h-[560px]" />
           </Suspense>
         </div>
       </section>

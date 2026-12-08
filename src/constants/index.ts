@@ -18,7 +18,7 @@ export const NAV_LINKS = [
   { to: '/about', label: 'О компании' },
   { to: '/projects', label: 'Проекты' },
   { to: '/services', label: 'Услуги' },
-  { to: '/contact', label: 'Контакты' },
+  { to: '/contacts', label: 'Контакты' },
 ]
 
 export const FOOTER_LEFT = [
@@ -29,9 +29,9 @@ export const FOOTER_LEFT = [
 ]
 
 export const FOOTER_RIGHT = [
-  { to: '/about', label: 'Вакансии' },
-  { to: '/contact', label: 'Новости' },
-  { to: '/contact', label: 'Контакты' },
+  { to: '/careers', label: 'Вакансии' },
+  { to: '/news', label: 'Новости' },
+  { to: '/contacts', label: 'Контакты' },
 ]
 
 export const SOCIALS = [

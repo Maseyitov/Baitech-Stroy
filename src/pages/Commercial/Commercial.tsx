@@ -12,7 +12,7 @@ import LineReveal from '@/components/motion/LineReveal'
 import Reveal from '@/components/motion/Reveal'
 import CountUp from '@/components/motion/CountUp'
 import Photo from '@/components/ui/Photo'
-import HorizontalScroll from '@/components/sections/HorizontalScroll'
+import HorizontalScroll, { StepCard } from '@/components/sections/HorizontalScroll'
 import NextSection from '@/components/layout/NextSection'
 import LeadForm from '@/components/forms/LeadForm'
 
@@ -103,13 +103,7 @@ export default function Commercial() {
       <div className="bg-surface">
         <HorizontalScroll title={<LineReveal lines={['Как мы', 'работаем']} className="text-[clamp(30px,4vw,56px)]" />}>
           {STEPS.map(([t, text], i) => (
-            <article key={t} className="flex h-[300px] w-[78vw] shrink-0 snap-start flex-col justify-between rounded-2xl bg-white p-7 md:h-[46vh] md:w-[34vw] md:p-10">
-              <span className="font-display text-[clamp(48px,6vw,96px)] font-light leading-none text-green">0{i + 1}</span>
-              <div>
-                <h3 className="font-display text-[26px] font-light normal-case">{t}</h3>
-                <p className="mt-3 max-w-[380px] text-[14px] leading-relaxed text-muted">{text}</p>
-              </div>
-            </article>
+            <StepCard key={t} n={i + 1} title={t} text={text} />
           ))}
         </HorizontalScroll>
       </div>

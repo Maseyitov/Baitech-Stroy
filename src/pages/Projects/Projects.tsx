@@ -12,7 +12,7 @@ import NextSection from '@/components/layout/NextSection'
 import ProjectCard from '@/features/projects/ProjectCard'
 
 // Карта тяжёлая (Leaflet) — грузим, только когда её открыли
-const ProjectsMap = lazy(() => import('@/features/projects/ProjectsMap'))
+const PinMap = lazy(() => import('@/components/ui/PinMap'))
 
 type Filter = 'all' | 'building' | 'ready' | 'presale' | 'commercial'
 
@@ -29,6 +29,7 @@ export default function Projects() {
   const [filter, setFilter] = useState<Filter>('all')
   const [view, setView] = useState<'grid' | 'map'>('grid')
   const list = useMemo(() => PROJECTS.filter(FILTERS.find((f) => f.value === filter)!.test), [filter])
+  const pins = useMemo(() => list.map((p) => ({ id: p.slug, name: p.name, coords: p.coords, color: p.color, to: `/projects/${p.slug}` })), [list])
 
   return (
     <div>
@@ -87,7 +88,7 @@ export default function Projects() {
         {view === 'map' ? (
           <motion.div key="map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="px-4 py-6 md:px-[3vw]">
             <Suspense fallback={<div className="h-[70vh] animate-pulse rounded-2xl bg-surface" />}>
-              <ProjectsMap projects={list} className="h-[70vh] min-h-[420px] overflow-hidden rounded-2xl" />
+              <PinMap pins={pins} label="Карта проектов" className="h-[70vh] min-h-[420px] overflow-hidden rounded-2xl" />
             </Suspense>
           </motion.div>
         ) : (

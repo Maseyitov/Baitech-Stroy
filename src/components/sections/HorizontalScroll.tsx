@@ -50,3 +50,16 @@ export default function HorizontalScroll({ title, children, id }: Props) {
     </section>
   )
 }
+
+/** Карточка шага для ленты: большой номер сверху, заголовок и текст снизу */
+export function StepCard({ n, title, text }: { n: number; title: string; text: string }) {
+  return (
+    <article className="flex h-[300px] w-[78vw] shrink-0 snap-start flex-col justify-between rounded-2xl bg-white p-7 md:h-[46vh] md:w-[34vw] md:p-10">
+      <span className="font-display text-[clamp(48px,6vw,96px)] font-light leading-none text-green">{String(n).padStart(2, '0')}</span>
+      <div>
+        <h3 className="font-display text-[26px] font-light normal-case">{title}</h3>
+        <p className="mt-3 max-w-[380px] text-[14px] leading-relaxed text-muted">{text}</p>
+      </div>
+    </article>
+  )
+}

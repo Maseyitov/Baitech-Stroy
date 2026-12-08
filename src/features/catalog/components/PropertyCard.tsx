@@ -84,6 +84,22 @@ function PropertyCard({ item, view, currency, favorite, onFavorite, compared, on
         <div className={cn('relative px-4 py-3', list ? 'h-[230px] md:h-auto md:min-h-[200px] md:flex-1' : 'h-[250px]')}>
           <PlanSlider slides={slides} className="h-full" />
 
+          {onCompare && (
+            <button
+              type="button"
+              aria-label={compared ? 'Убрать из сравнения' : 'Сравнить'}
+              title={compared ? 'Убрать из сравнения' : 'Сравнить'}
+              aria-pressed={compared}
+              onClick={() => onCompare(item.id)}
+              className={cn(
+                'absolute right-4 top-3 z-[5] grid h-8 w-8 place-items-center rounded-lg border transition-colors',
+                compared ? 'border-blue bg-blue text-white' : 'border-line bg-white hover:border-navy',
+              )}
+            >
+              <GitCompareArrows size={14} />
+            </button>
+          )}
+
           {item.reserved && (
             <span className="absolute left-4 top-3 rounded-full bg-navy/80 px-2.5 py-1 text-[10px] text-white">Забронировано</span>
           )}
@@ -126,25 +142,10 @@ function PropertyCard({ item, view, currency, favorite, onFavorite, compared, on
           )}
         >
           <div>
-            <p className="font-display text-[19px] leading-tight">{formatPrice(item.price, currency)}</p>
+            <p className="whitespace-nowrap font-display text-[19px] leading-tight">{formatPrice(item.price, currency)}</p>
             <p className="text-[10px] text-muted">{formatPpm(item.ppm, currency)}</p>
           </div>
           <div className="flex gap-1.5">
-            {onCompare && (
-              <button
-                type="button"
-                aria-label={compared ? 'Убрать из сравнения' : 'Сравнить'}
-                title={compared ? 'Убрать из сравнения' : 'Сравнить'}
-                aria-pressed={compared}
-                onClick={() => onCompare(item.id)}
-                className={cn(
-                  'grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition-colors',
-                  compared ? 'border-blue bg-blue text-white' : 'border-line hover:border-navy',
-                )}
-              >
-                <GitCompareArrows size={14} />
-              </button>
-            )}
             <button
               type="button"
               aria-expanded={featuresOpen}
