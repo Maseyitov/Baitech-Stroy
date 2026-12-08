@@ -74,12 +74,14 @@ export default function ScrollCircles({ rings, words, word, children, id }: Prop
   }, [inView, reduced, p])
   // На телефоне «приближаем» схему: показываем только середину, третий круг въезжает из-за края
   const wide = useMediaQuery('(min-width: 768px)')
+  // Слово слева и текст справа рядом помещаются только от 1024px, иначе — слово сверху, текст снизу
+  const side = useMediaQuery('(min-width: 1024px)')
 
   const outer = useTransform(p, [0.55, 0.75], [0, 1])
   const centerWord = useTransform(p, [0.66, 0.76, 0.82, 0.9], [0, 1, 1, 0])
   const centerScale = useTransform(p, [0.66, 0.78], [0.6, 1])
-  const diagramX = useTransform(p, [0.78, 1], ['0%', wide ? '-24%' : '0%'])
-  const diagramOpacity = useTransform(p, [0.8, 1], [1, wide ? 0.12 : 0.08])
+  const diagramX = useTransform(p, [0.78, 1], ['0%', side ? '-24%' : '0%'])
+  const diagramOpacity = useTransform(p, [0.8, 1], [1, side ? 0.12 : 0.08])
   const bigOpacity = useTransform(p, [0.84, 0.94], [0, 1])
   const bigX = useTransform(p, [0.84, 1], ['22%', '0%'])
   const textOpacity = useTransform(p, [0.9, 1], [0, 1])
@@ -113,14 +115,14 @@ export default function ScrollCircles({ rings, words, word, children, id }: Prop
 
         <motion.p
           aria-hidden={!reduced}
-          className="absolute left-4 top-[12%] font-display text-[clamp(44px,8vw,128px)] font-light uppercase leading-none md:left-[3vw] md:top-1/2 md:-translate-y-1/2"
+          className="absolute inset-x-4 top-[12%] font-display text-[clamp(44px,8vw,128px)] font-light uppercase leading-none md:inset-x-[6vw] lg:left-[3vw] lg:right-auto lg:top-1/2 lg:-translate-y-1/2"
           style={{ opacity: bigOpacity, x: bigX }}
         >
           {word}
         </motion.p>
 
         <motion.div
-          className="prose-text absolute inset-x-4 bottom-6 md:inset-x-auto md:bottom-auto md:right-[6vw] md:top-1/2 md:max-w-[420px] md:-translate-y-1/2"
+          className="prose-text absolute inset-x-4 bottom-6 md:inset-x-[6vw] md:bottom-[10%] md:max-w-[560px] lg:inset-x-auto lg:bottom-auto lg:right-[6vw] lg:top-1/2 lg:max-w-[420px] lg:-translate-y-1/2"
           style={{ opacity: textOpacity, y: textY }}
         >
           {children}

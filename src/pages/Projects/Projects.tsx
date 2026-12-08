@@ -58,8 +58,8 @@ export default function Projects() {
         >
           <div className="w-full px-4 pb-16 md:px-[2.5vw] lg:w-[62vw] lg:max-w-none">
             {/* Вкладки */}
-            <div className="flex items-center justify-between gap-4 border-b border-line/60">
-              <div role="tablist" aria-label="Проекты" className="-mb-px flex gap-6 overflow-x-auto pt-5 [scrollbar-width:none] md:gap-8">
+            <div className="flex flex-col-reverse items-end border-b border-line/60 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div role="tablist" aria-label="Проекты" className="-mb-px flex w-full gap-6 overflow-x-auto pt-3 [scrollbar-width:none] sm:w-auto sm:pt-5 md:gap-8">
                 {TABS.map((t) => {
                   const on = t.value === tab
                   return (

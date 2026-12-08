@@ -17,11 +17,11 @@ export default function Credits() {
       </p>
       <ul className="mt-10 divide-y divide-line border-y border-line text-[13px]">
         {PHOTO_CREDITS.map((c) => (
-          <li key={c.file} className="grid gap-1 py-3 md:grid-cols-[1fr_220px_140px] md:gap-6">
-            <a href={c.url} target="_blank" rel="noreferrer" className="truncate hover:text-green">
+          <li key={c.file} className="grid gap-1 py-3 md:grid-cols-[minmax(0,1fr)_180px_120px] lg:grid-cols-[minmax(0,1fr)_220px_140px] md:gap-6">
+            <a href={c.url} target="_blank" rel="noreferrer" className="min-w-0 truncate hover:text-green">
               {c.title}
             </a>
-            <span className="truncate text-muted">{c.author}</span>
+            <span className="min-w-0 truncate text-muted">{c.author}</span>
             <span className="text-muted">{c.license}</span>
           </li>
         ))}
