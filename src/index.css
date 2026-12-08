@@ -155,6 +155,63 @@ html {
   border-radius: 50%;
   background: var(--pin, var(--color-green));
 }
+/* Метка-буква, как у Sminex: цветная капля с первой буквой, название всплывает при наведении */
+.map-pin-letter {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, calc(-100% - 6px));
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 100%;
+}
+.map-pin-letter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 0 50%;
+  rotate: 45deg;
+  background: var(--pin, var(--color-green));
+  border: 2px solid #fff;
+  box-shadow: 0 6px 18px rgb(14 46 91 / 0.3);
+  transition: box-shadow 0.35s;
+}
+.map-pin-letter b {
+  position: relative;
+  color: #fff;
+  font: 400 17px/1 var(--font-display);
+}
+.map-pin-letter em {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  translate: -50% 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-navy);
+  color: #fff;
+  font: 500 12px/1 var(--font-sans);
+  font-style: normal;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, translate 0.3s;
+}
+.is-active .map-pin-letter,
+.map-pin-letter:hover {
+  scale: 1.2;
+}
+.is-active .map-pin-letter::before,
+.map-pin-letter:hover::before {
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.55), 0 10px 26px rgb(14 46 91 / 0.35);
+}
+.is-active .map-pin-letter em,
+.map-pin-letter:hover em {
+  opacity: 1;
+  translate: -50% 0;
+}
 .map-pin:hover {
   background: var(--color-navy);
   color: #fff;

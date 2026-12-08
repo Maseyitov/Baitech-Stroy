@@ -9,6 +9,7 @@ import ContactDock from "./ContactDock";
 import CookieBanner from "./CookieBanner";
 import Header from "./Header";
 import Footer from "./Footer";
+import PageLoader from "./PageLoader";
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -39,6 +40,7 @@ export default function Layout() {
       <ContactDock />
       <CookieBanner />
       <ScrollRestoration />
+      <PageLoader />
       </LeadModalProvider>
     </SmoothScroll>
   );

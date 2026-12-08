@@ -23,7 +23,8 @@
     <meta property="og:description" content="Жилые комплексы, клубные дома и виллы в Бишкеке и на Иссык-Куле." />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Чёрный экран до загрузки скриптов, чтобы заставка не мигала белым; React заменит его -->
+    <div id="root"><div style="position:fixed;inset:0;background:#05070c"></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
