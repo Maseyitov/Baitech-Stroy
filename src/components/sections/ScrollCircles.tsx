@@ -1,13 +1,11 @@
-import { useRef, type ReactNode } from 'react'
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
-import { cn } from '@/lib/cn'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 
 /**
- * Блок «круги сходятся»: работает только от прокрутки.
- * Листаешь вниз — круги рисуются, съезжаются и рождают большое слово; листаешь вверх — всё идёт назад.
- *
- * Пока блок проходит экран, он «прилипает» (sticky), а прокрутка служит шкалой времени p: 0 → 1.
+ * Блок «круги сходятся»: один экран, анимация сама проигрывается за ~4 секунды,
+ * когда блок появляется на экране (раньше она растягивалась на три экрана прокрутки).
+ * Шкала времени p: 0 → 1.
  *   0.00–0.15  рисуется первый круг
  *   0.15–0.35  второй круг
  *   0.35–0.55  третий выезжает справа
@@ -67,9 +65,13 @@ type Props = {
 export default function ScrollCircles({ rings, words, word, children, id }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const still = useMotionValue(1)
-  const p = reduced ? still : scrollYProgress
+  const p = useMotionValue(reduced ? 1 : 0)
+  const inView = useInView(ref, { once: true, amount: 0.45 })
+  useEffect(() => {
+    if (!inView || reduced) return
+    const controls = animate(p, 1, { duration: 4.2, ease: [0.45, 0, 0.25, 1] })
+    return () => controls.stop()
+  }, [inView, reduced, p])
   // На телефоне «приближаем» схему: показываем только середину, третий круг въезжает из-за края
   const wide = useMediaQuery('(min-width: 768px)')
 
@@ -84,8 +86,8 @@ export default function ScrollCircles({ rings, words, word, children, id }: Prop
   const textY = useTransform(p, [0.9, 1], [30, 0])
 
   return (
-    <section ref={ref} id={id} data-section={id} className={cn('relative scroll-mt-[130px]', reduced ? 'py-16' : 'h-[300vh]')}>
-      <div className={cn('overflow-hidden', reduced ? 'relative min-h-[640px]' : 'sticky top-[60px] h-[calc(100svh-60px)]')}>
+    <section ref={ref} id={id} data-section={id} className="relative scroll-mt-[130px]">
+      <div className="relative h-[calc(100svh-60px)] min-h-[620px] max-h-[900px] overflow-hidden">
         <motion.div className="absolute inset-0 grid place-items-center" style={{ x: diagramX, opacity: diagramOpacity }}>
           <svg viewBox={wide ? '0 0 1000 660' : '250 90 500 500'} className="h-full max-h-[720px] w-full" aria-hidden="true" fontFamily="var(--font-display)">
             <Ring p={p} label={rings[0]} draw={[0, 0.15]} xs={[500, 500, 430, 430, 500, 500]} ys={[330, 330, 280, 280, 270, 270]} />

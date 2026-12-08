@@ -95,6 +95,92 @@ export default function LotDesktop({ item, project, similar, actions }: Props) {
     scrollToTarget(lenis, `#lot-${id}`, -BAR)
   }
 
+  /*
+   * Постраничная прокрутка, как у Sminex: лёгкое движение колесом или тачпадом —
+   * и страница сама доезжает до следующей секции. Высокие секции (описание, похожие)
+   * сначала прокручиваются как обычно, а на своей границе передают ход следующей.
+   */
+  useEffect(() => {
+    let busyUntil = 0
+    let lastWheel = 0
+    let settling = false
+
+    const nodes = () => sections.map((s) => document.getElementById(`lot-${s.id}`)).filter(Boolean) as HTMLElement[]
+
+    const scrollToY = (y: number, id: string) => {
+      setActive(id)
+      lockUntil.current = Date.now() + 1100
+      busyUntil = Date.now() + 1000
+      if (lenis) lenis.scrollTo(y, { duration: 0.95, lock: true, force: true })
+      else window.scrollTo({ top: y, behavior: 'smooth' })
+    }
+
+    /** true — шаг сделан сами; false — пусть страница прокрутится обычным образом */
+    const step = (dir: 1 | -1): boolean => {
+      const list = nodes()
+      const viewBottom = window.innerHeight
+      // Текущая секция — последняя, чей верх выше середины экрана
+      const mid = BAR + (viewBottom - BAR) / 2
+      let i = 0
+      list.forEach((el, n) => {
+        if (el.getBoundingClientRect().top <= mid) i = n
+      })
+      const cur = list[i].getBoundingClientRect()
+      if (dir === 1 && cur.bottom > viewBottom + 4) {
+        // Внутри высокой секции: докручиваем обычным скроллом до её низа
+        if (cur.height > viewBottom - BAR + 8) return false
+      }
+      if (dir === -1 && cur.top < BAR - 4) {
+        if (cur.height > viewBottom - BAR + 8) return false
+      }
+      const target = list[i + dir]
+      if (!target) return false
+      const r = target.getBoundingClientRect()
+      const tall = r.height > viewBottom - BAR + 8
+      // Вверх в высокую секцию — встаём на её нижний край, а не на верх
+      const y = dir === -1 && tall ? window.scrollY + r.bottom - viewBottom : window.scrollY + r.top - BAR
+      scrollToY(y, sections[sections.findIndex((s) => `lot-${s.id}` === target.id)].id)
+      return true
+    }
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return
+      // Колесо над боковым меню или окном — не трогаем
+      if ((e.target as HTMLElement).closest('aside, [role="dialog"]')) return
+      const now = Date.now()
+      const gap = now - lastWheel
+      lastWheel = now
+      const dir = e.deltaY > 0 ? 1 : -1
+      // Пока едем — и пока не закончился хвост инерции того же жеста (без паузы между событиями) — гасим колесо
+      if (now < busyUntil || (settling && gap < 160)) {
+        e.preventDefault()
+        e.stopPropagation()
+        return
+      }
+      settling = false
+      if (step(dir)) {
+        settling = true
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest('input, textarea, select, [role="dialog"]')) return
+      const dir = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey) ? 1 : e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 0
+      if (!dir || Date.now() < busyUntil) return
+      if (step(dir)) e.preventDefault()
+    }
+
+    // capture — раньше Lenis, чтобы он не успел прокрутить страницу сам
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('wheel', onWheel, { capture: true })
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [sections, lenis])
+
   const gallery = useMemo(
     () => [
       ...(project?.gallery ?? []),
